@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملاذ للبرمجيات | Malath Software</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f4f6f9;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --family-primary: #0d9488;
+            --family-bg: #f0fdfa;
+            --family-border: #99f6e4;
+            --business-primary: #d97706;
+            --business-bg: #fffbeb;
+            --business-border: #fde68a;
+            --eng-primary: #1d4ed8;
+            --eng-bg: #e2e8f0;
+            --eng-card: #f8fafc;
+            --eng-border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        body[dir="ltr"] {
+            font-family: 'Inter', 'Cairo', sans-serif;
+        }
+
+        /* Header & Navbar */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid #e2e8f0;
+        }
+
+        .brand-text h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-lang, .btn-admin {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-lang:hover, .btn-admin:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-admin {
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 4rem 1.5rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: background 0.2s;
+        }
+
+        .hero-badge:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Sections General */
+        section {
+            padding: 4rem 1.5rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .app-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .app-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .app-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.25rem;
+            font-weight: bold;
+        }
+
+        .app-card h4 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .app-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .btn-download {
+            display: inline-block;
+            text-align: center;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            color: #ffffff;
+            transition: opacity 0.2s;
+            width: 100%;
+        }
+
+        .btn-download:hover {
+            opacity: 0.9;
+        }
+
+        .btn-download.disabled {
+            background-color: #94a3b8 !important;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Section 1: Family */
+        #family-section {
+            background-color: var(--family-bg);
+            border-bottom: 1px solid var(--family-border);
+        }
+        #family-section .section-header h3 { color: var(--family-primary); }
+        #family-section .app-card { border-color: var(--family-border); }
+        #family-section .app-icon { background: #ccfbf1; color: var(--family-primary); }
+        #family-section .btn-download { background-color: var(--family-primary); }
+
+        /* Section 2: Commercial & Medical */
+        #business-section {
+            background-color: var(--business-bg);
+            border-bottom: 1px solid var(--business-border);
+        }
+        #business-section .section-header h3 { color: var(--business-primary); }
+        #business-section .app-card { border-color: var(--business-border); }
+        #business-section .app-icon { background: #fef3c7; color: var(--business-primary); }
+        #business-section .btn-download { background-color: var(--business-primary); }
+
+        /* Section 3: Engineering (Metallic Silver/Grey + Technical Blue) */
+        #engineering-section {
+            background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+            border-bottom: 1px solid #94a3b8;
+        }
+        #engineering-section .section-header h3 { color: #0f172a; }
+        #engineering-section .section-header p { color: #334155; }
+        #engineering-section .app-card {
+            background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1px solid #94a3b8;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+        }
+        #engineering-section .app-icon {
+            background: #dbeafe;
+            color: var(--eng-primary);
+            border: 1px solid #93c5fd;
+        }
+        #engineering-section .btn-download {
+            background-color: var(--eng-primary);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Modal for Protected Link Management */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 550px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.75rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.65rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            direction: ltr;
+        }
+
+        .btn-save {
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 0.5rem;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <header>
+        <div class="nav-container">
+            <div class="brand">
+                <img src="2960.jpg" alt="Malath Software Logo" onerror="this.style.display='none'">
+                <div class="brand-text">
+                    <h1 data-i18n="brandTitle">ملاذ للبرمجيات</h1>
+                    <span data-i18n="brandSub">حلول ذكية للأسرة والأعمال والهندسة</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-lang" id="langToggle" onclick="toggleLanguage()">English</button>
+                <button class="btn-admin" onclick="openAdminAuth()" data-i18n="adminBtn">🔒 إدارة الروابط</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2 data-i18n="heroTitle">منظومة تطبيقات متكاملة تخدم حياتك وعملك</h2>
+            <p data-i18n="heroDesc">تصفح وحمّل أحدث إصدارات تطبيقاتنا المصممة بعناية لتلبية احتياجات الأسرة، وإدارة الأنشطة التجارية والطبية، وتسهيل الحسابات والإشراف الهندسي.</p>
+            <div class="hero-badges">
+                <a href="#family-section" class="hero-badge" data-i18n="navFamily">تطبيقات الأسرة</a>
+                <a href="#business-section" class="hero-badge" data-i18n="navBusiness">التجاري والطبي</a>
+                <a href="#engineering-section" class="hero-badge" data-i18n="navEng">الحلول الهندسية</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Section -->
+    <section id="family-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h3 data-i18n="familyTitle">تطبيقات الأسرة والمجتمع</h3>
+                <p data-i18n="familySub">تطبيقات عملية يومية للأمان الأسري والورد اليومي وتنظيم البيت</p>
+            </div>
+            <div class="apps-grid">
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon">🛡️</div>
+                        <h4 data-i18n="appTameniTitle">طمني عليك</h4>
+                        <p data-i18n="appTameniDesc">تطبيق متابعة أمان الأسرة وتحديد المواقع الجغرافية للأبناء مع تنبيهات الوصول والمغادرة ونداء الاستغاثة الفوري.</p>
+                    </div>
+                    <a href="#" class="btn-download" data-app-id="tameni" data-i18n="downloadBtn">تحميل التطبيق (APK)</a>
+                </div>
+
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon">📖</div>
+                        <h4 data-i18n="appWirdTitle">ورد الفجر / رفيق القرآن</h4>
+                        <p data-i18n="appWirdDesc">برنامج القراءة اليومية والاستماع للورد القرآني والتلاوات الصوتية بتجربة هادئة ومنظمة.</p>
+                    </div>
+                    <a href="#" class="btn-download" data-app-id="wird" data-i18n="downloadBtn">تحميل التطبيق (APK)</a>
+                </div>
+
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon">🍽️</div>
+                        <h4 data-i18n="appFoodTitle">هناكل إيه النهارده؟</h4>
+                        <p data-i18n="appFoodDesc">مساعدك اليومي لاقتراح وجبات متنوعة وتنظيم قائمة الطعام الأسبوعية للأسرة بسهولة.</p>
+                    </div>
+                    <a href="#" class="btn-download" data-app-id="food" data-i18n="downloadBtn">تحميل التطبيق (APK)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business & Medical Section -->
+    <section id="business-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h3 data-i18n="businessTitle">الحلول التجارية والطبية</h3>
+                <p data-i18n="businessSub">أنظمة نقاط بيع وإدارة مخزون وحسابات مصممة للمحلات والعيادات والصيدليات</p>
+            </div>
+            <div class="apps-grid">
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon">🏪</div>
+                        <h4 data-i18n="appAinTitle">عين التاجر</h4>
+                        <p data-i18n="appAinDesc">نظام نقاط بيع وفواتير رقمية متكامل للسوبر ماركت ومحلات الملابس لإدارة المبيعات ومتابعة الأرباح لحظياً.</p>
+                    </div>
+                    <a href="#" class="btn-download" data-app-id="ain" data-i18n="downloadBtn">تحميل التطبيق (APK)</a>
+                </div>
+
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon">🩺</div>
+                        <h4 data-i18n="appMedicalTitle">إدارة العيادات والصيدليات</h4>
+                        <p data-i18n="appMedicalDesc">نظام ذكي لتنظيم الحجوزات وملفات المرضى وإدارة الأدوية والمخزون الطبي بكفاءة عالية.</p>
+                    </div>
+                    <a href="#" class="btn-download" data-app-id="medical" data-i18n="downloadBtn">تحميل التطبيق (APK)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Section -->
+    <section id="engineering-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h3 data-i18n="engTitle">الحلول الهندسية وإدارة المواقع</h3>
+                <p data-i18n="engSub">أدوات هندسية متخصصة لحصر الكميات والمستخلصات والمتابعة الميدانية الدقيقة</p>
+            </div>
+            <div class="apps-grid">
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon">⚡</div>
+                        <h4 data-i18n="appElecTitle">مساعد مهندس كهرباء</h4>
+                        <p data-i18n="appElecDesc">حسابات الأحمال الكهربائية، مقاطع الكابلات، والقواطع وفق المعايير الهندسية المعتمدة في الموقع.</p>
+                    </div>
+                    <a href="#" class="btn-download" data-app-id="elec" data-i18n="downloadBtn">تحميل التطبيق (APK)</a>
+                </div>
+
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon">📐</div>
+                        <h4 data-i18n="appBoqTitle">مقايستك</h4>
+                        <p data-i18n="appBoqDesc">إعداد وحصر الكميات ومراجعة المستخلصات الهندسية ونسب الصرف والاستقطاعات بدقة وسرعة.</p>
+                    </div>
+                    <a href="#" class="btn-download" data-app-id="boq" data-i18n="downloadBtn">تحميل التطبيق (APK)</a>
+                </div>
+
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon">🏗️</div>
+                        <h4 data-i18n="appSiteTitle">متابعة المشرفين (Site Inspector)</h4>
+                        <p data-i18n="appSiteDesc">توثيق استلام الأعمال بالمواقع الإنشائية وربط تقارير المشرفين بالإحداثيات الجغرافية للمشروع.</p>
+                    </div>
+                    <a href="#" class="btn-download" data-app-id="site" data-i18n="downloadBtn">تحميل التطبيق (APK)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footerText">© 2026 ملاذ للبرمجيات (Malath Software) - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <!-- Protected Admin Modal -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h4 data-i18n="modalTitle">إدارة روابط تحميل التطبيقات</h4>
+                <button class="close-modal" onclick="closeAdminModal()">×</button>
+            </div>
+            <div id="linksFormContainer"></div>
+            <button class="btn-save" onclick="saveLinks()" data-i18n="saveBtn">حفظ الروابط</button>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            ar: {
+                brandTitle: "ملاذ للبرمجيات",
+                brandSub: "حلول ذكية للأسرة والأعمال والهندسة",
+                adminBtn: "🔒 إدارة الروابط",
+                heroTitle: "منظومة تطبيقات متكاملة تخدم حياتك وعملك",
+                heroDesc: "تصفح وحمّل أحدث إصدارات تطبيقاتنا المصممة بعناية لتلبية احتياجات الأسرة، وإدارة الأنشطة التجارية والطبية، وتسهيل الحسابات والإشراف الهندسي.",
+                navFamily: "تطبيقات الأسرة",
+                navBusiness: "التجاري والطبي",
+                navEng: "الحلول الهندسية",
+                familyTitle: "تطبيقات الأسرة والمجتمع",
+                familySub: "تطبيقات عملية يومية للأمان الأسري والورد اليومي وتنظيم البيت",
+                appTameniTitle: "طمني عليك",
+                appTameniDesc: "تطبيق متابعة أمان الأسرة وتحديد المواقع الجغرافية للأبناء مع تنبيهات الوصول والمغادرة ونداء الاستغاثة الفوري.",
+                appWirdTitle: "ورد الفجر / رفيق القرآن",
+                appWirdDesc: "برنامج القراءة اليومية والاستماع للورد القرآني والتلاوات الصوتية بتجربة هادئة ومنظمة.",
+                appFoodTitle: "هناكل إيه النهارده؟",
+                appFoodDesc: "مساعدك اليومي لاقتراح وجبات متنوعة وتنظيم قائمة الطعام الأسبوعية للأسرة بسهولة.",
+                businessTitle: "الحلول التجارية والطبية",
+                businessSub: "أنظمة نقاط بيع وإدارة مخزون وحسابات مصممة للمحلات والعيادات والصيدليات",
+                appAinTitle: "عين التاجر",
+                appAinDesc: "نظام نقاط بيع وفواتير رقمية متكامل للسوبر ماركت ومحلات الملابس لإدارة المبيعات ومتابعة الأرباح لحظياً.",
+                appMedicalTitle: "إدارة العيادات والصيدليات",
+                appMedicalDesc: "نظام ذكي لتنظيم الحجوزات وملفات المرضى وإدارة الأدوية والمخزون الطبي بكفاءة عالية.",
+                engTitle: "الحلول الهندسية وإدارة المواقع",
+                engSub: "أدوات هندسية متخصصة لحصر الكميات والمستخلصات والمتابعة الميدانية الدقيقة",
+                appElecTitle: "مساعد مهندس كهرباء",
+                appElecDesc: "حسابات الأحمال الكهربائية، مقاطع الكابلات، والقواطع وفق المعايير الهندسية المعتمدة في الموقع.",
+                appBoqTitle: "مقايستك",
+                appBoqDesc: "إعداد وحصر الكميات ومراجعة المستخلصات الهندسية ونسب الصرف والاستقطاعات بدقة وسرعة.",
+                appSiteTitle: "متابعة المشرفين (Site Inspector)",
+                appSiteDesc: "توثيق استلام الأعمال بالمواقع الإنشائية وربط تقارير المشرفين بالإحداثيات الجغرافية للمشروع.",
+                downloadBtn: "تحميل التطبيق (APK)",
+                comingSoonBtn: "قريباً",
+                footerText: "© 2026 ملاذ للبرمجيات (Malath Software) - جميع الحقوق محفوظة",
+                modalTitle: "إدارة روابط تحميل التطبيقات",
+                saveBtn: "حفظ التغييرات"
+            },
+            en: {
+                brandTitle: "Malath Software",
+                brandSub: "Smart Solutions for Family, Business & Engineering",
+                adminBtn: "🔒 Manage Links",
+                heroTitle: "Integrated App Ecosystem for Your Life & Work",
+                heroDesc: "Browse and download the latest versions of our applications tailored for family safety, retail & medical management, and precision engineering.",
+                navFamily: "Family Apps",
+                navBusiness: "Business & Medical",
+                navEng: "Engineering Solutions",
+                familyTitle: "Family & Community Apps",
+                familySub: "Practical daily applications for family safety, Quran reading, and home organization",
+                appTameniTitle: "Tameni Aleik",
+                appTameniDesc: "Family safety and geolocation tracking app with arrival/departure alerts and instant SOS emergency support.",
+                appWirdTitle: "Wird Al-Fajr / Rafeeq Al-Quran",
+                appWirdDesc: "Daily Quran reading and audio recitation companion designed for a calm and structured experience.",
+                appFoodTitle: "What's for Dinner?",
+                appFoodDesc: "Your daily assistant for meal ideas and weekly family menu planning.",
+                businessTitle: "Commercial & Medical Solutions",
+                businessSub: "POS, inventory, and billing systems tailored for retail stores, clinics, and pharmacies",
+                appAinTitle: "Ain Al-Tajer",
+                appAinDesc: "Complete POS and digital invoicing system for supermarkets and apparel stores to track sales in real time.",
+                appMedicalTitle: "Clinics & Pharmacies Manager",
+                appMedicalDesc: "Smart system to organize appointments, patient records, and medical inventory efficiently.",
+                engTitle: "Engineering & Site Management",
+                engSub: "Specialized engineering tools for quantity surveying, billing extracts, and field inspection",
+                appElecTitle: "Electrical Engineer Assistant",
+                appElecDesc: "Electrical load calculations, cable sizing, and circuit breakers according to field standards.",
+                appBoqTitle: "Moqayastak (BOQ)",
+                appBoqDesc: "Quantity surveying, engineering billing extracts, expenditure ratios, and deductions with precision.",
+                appSiteTitle: "Site Inspector",
+                appSiteDesc: "Construction site inspection documentation linking supervisor reports with project geolocation.",
+                downloadBtn: "Download App (APK)",
+                comingSoonBtn: "Coming Soon",
+                footerText: "© 2026 Malath Software - All Rights Reserved",
+                modalTitle: "Manage App Download Links",
+                saveBtn: "Save Changes"
+            }
+        };
+
+        // Default links configuration (Update URLs directly here for permanent deployment)
+        const defaultLinks = {
+            tameni: "",
+            wird: "",
+            food: "",
+            ain: "",
+            medical: "",
+            elec: "",
+            boq: "",
+            site: ""
+        };
+
+        const appLabels = {
+            tameni: "طمني عليك (Tameni Aleik)",
+            wird: "ورد الفجر (Wird Al-Fajr)",
+            food: "هناكل إيه النهارده؟",
+            ain: "عين التاجر (Ain Al-Tajer)",
+            medical: "العيادات والصيدليات",
+            elec: "مساعد مهندس كهرباء",
+            boq: "مقايستك (BOQ)",
+            site: "متابعة المشرفين (Site Inspector)"
+        };
+
+        let currentLang = 'ar';
+        const ADMIN_PASSCODE = "malath2026"; // Change this password as needed
+
+        function getLinks() {
+            const saved = localStorage.getItem('malath_app_links');
+            return saved ? { ...defaultLinks, ...JSON.parse(saved) } : defaultLinks;
+        }
+
+        function applyLinks() {
+            const links = getLinks();
+            document.querySelectorAll('.btn-download').forEach(btn => {
+                const id = btn.getAttribute('data-app-id');
+                const url = links[id];
+                if (url && url.trim() !== "") {
+                    btn.href = url;
+                    btn.target = "_blank";
+                    btn.classList.remove('disabled');
+                    btn.textContent = translations[currentLang].downloadBtn;
+                } else {
+                    btn.href = "#";
+                    btn.removeAttribute('target');
+                    btn.classList.add('disabled');
+                    btn.textContent = translations[currentLang].comingSoonBtn;
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key] && !el.classList.contains('btn-download')) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+            applyLinks();
+        }
+
+        function openAdminAuth() {
+            const pass = prompt(currentLang === 'ar' ? "أدخل كلمة مرور الإدارة:" : "Enter Admin Password:");
+            if (pass === ADMIN_PASSCODE) {
+                renderAdminForm();
+                document.getElementById('adminModal').classList.add('active');
+            } else if (pass !== null) {
+                alert(currentLang === 'ar' ? "كلمة المرور غير صحيحة" : "Incorrect password");
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('active');
+        }
+
+        function renderAdminForm() {
+            const links = getLinks();
+            const container = document.getElementById('linksFormContainer');
+            container.innerHTML = '';
+            Object.keys(appLabels).forEach(key => {
+                const div = document.createElement('div');
+                div.className = 'form-group';
+                div.innerHTML = `
+                    <label>${appLabels[key]}</label>
+                    <input type="url" id="input_${key}" value="${links[key] || ''}" placeholder="https://github.com/...">
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function saveLinks() {
+            const updated = {};
+            Object.keys(appLabels).forEach(key => {
+                updated[key] = document.getElementById(`input_${key}`).value.trim();
+            });
+            localStorage.setItem('malath_app_links', JSON.stringify(updated));
+            applyLinks();
+            closeAdminModal();
+            alert(currentLang === 'ar' ? "تم حفظ الروابط على هذا المتصفح بنجاح" : "Links saved locally!");
+        }
+
+        // Initialize on load
+        applyLinks();
+    </script>
+</body>
+</html>
