@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملاذ للبرمجيات | Malath Software</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --family-primary: #0d9488;
+            --family-bg: #f0fdfa;
+            --family-border: #99f6e4;
+            --business-primary: #d97706;
+            --business-bg: #fffbeb;
+            --business-border: #fde68a;
+            --eng-primary: #2563eb;
+            --eng-bg: #eff6ff;
+            --eng-border: #bfdbfe;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        body[dir="ltr"] { font-family: 'Inter', 'Cairo', sans-serif; }
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: inherit;
+        }
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid #e2e8f0;
+        }
+        .brand-text h1 { font-size: 1.35rem; font-weight: 800; color: var(--text-dark); line-height: 1.2; }
+        .brand-text p { font-size: 0.85rem; color: var(--text-muted); }
+        .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .btn-lang {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: var(--text-dark);
+        }
+        .btn-lang:hover { background: #e2e8f0; }
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 4.5rem 1.5rem;
+            text-align: center;
+        }
+        .hero h2 { font-size: 2.3rem; font-weight: 800; margin-bottom: 1rem; }
+        .hero p { font-size: 1.15rem; color: #cbd5e1; max-width: 700px; margin: 0 auto 2.5rem; }
+        .sections-overview {
+            max-width: 1200px;
+            margin: -2.5rem auto 3rem;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.75rem;
+            flex: 1;
+        }
+        .category-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s, box-shadow 0.25s;
+            text-decoration: none;
+            color: inherit;
+            border-top: 5px solid transparent;
+        }
+        .category-card:hover { transform: translateY(-6px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); }
+        .card-family { border-top-color: var(--family-primary); }
+        .card-business { border-top-color: var(--business-primary); }
+        .card-eng { border-top-color: var(--eng-primary); }
+        .cat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .card-family .cat-icon { background: var(--family-bg); color: var(--family-primary); }
+        .card-business .cat-icon { background: var(--business-bg); color: var(--business-primary); }
+        .card-eng .cat-icon { background: var(--eng-bg); color: var(--eng-primary); }
+        .category-card h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.75rem; }
+        .category-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.75rem; }
+        .btn-enter {
+            display: inline-block;
+            text-align: center;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #ffffff;
+            transition: opacity 0.2s;
+        }
+        .card-family .btn-enter { background: var(--family-primary); }
+        .card-business .btn-enter { background: var(--business-primary); }
+        .card-eng .btn-enter { background: var(--eng-primary); }
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+    </style>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="apple-touch-icon" href="photo.jpg">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="photo.jpg" alt="ملاذ للبرمجيات" class="brand-logo">
+                <div class="brand-text">
+                    <h1 data-i18n="brandTitle">ملاذ للبرمجيات</h1>
+                    <p data-i18n="brandSub">حلول ذكية للأسرة والأعمال والهندسة</p>
+                </div>
+            </a>
+            <div class="nav-actions">
+                <button class="btn-lang" id="langToggle" onclick="toggleLanguage()">English</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2 data-i18n="heroTitle">منظومة تطبيقات متكاملة تخدم حياتك وعملك</h2>
+        <p data-i18n="heroSub">تصفح وحمّل أحدث إصدارات تطبيقاتنا المصممة بعناية لتلبية احتياجات الأسرة، وإدارة الأنشطة التجارية والطبية، وتسهيل الحسابات والإشراف الهندسي.</p>
+    </section>
+
+    <main class="sections-overview">
+        <a href="family.html" class="category-card card-family">
+            <div>
+                <div class="cat-icon">🏡</div>
+                <h3 data-i18n="catFamilyTitle">تطبيقات الأسرة والمجتمع</h3>
+                <p data-i18n="catFamilyDesc">تطبيقات عملية يومية للأمان الأسري والورد اليومي وتنظيم البيت (طمني عليك، رفيق القرآن، هناكل إيه النهارده؟).</p>
+            </div>
+            <span class="btn-enter" data-i18n="btnExplore">تصفح التطبيقات ←</span>
+        </a>
+
+        <a href="business.html" class="category-card card-business">
+            <div>
+                <div class="cat-icon">🏪</div>
+                <h3 data-i18n="catBizTitle">الحلول التجارية والطبية</h3>
+                <p data-i18n="catBizDesc">أنظمة نقاط بيع وإدارة مخزون وحسابات مصممة للمحلات والعيادات والصيدليات (عين التاجر، إدارة العيادات).</p>
+            </div>
+            <span class="btn-enter" data-i18n="btnExplore">تصفح التطبيقات ←</span>
+        </a>
+
+        <a href="engineering.html" class="category-card card-eng">
+            <div>
+                <div class="cat-icon">⚡</div>
+                <h3 data-i18n="catEngTitle">الحلول الهندسية وإدارة المواقع</h3>
+                <p data-i18n="catEngDesc">أدوات هندسية متخصصة لحصر الكميات والمستخلصات والمتابعة الميدانية (مساعد مهندس كهرباء، مقايستك، متابعة المشرفين).</p>
+            </div>
+            <span class="btn-enter" data-i18n="btnExplore">تصفح التطبيقات ←</span>
+        </a>
+    </main>
+
+    <footer>
+        <p data-i18n="footerText">© 2026 ملاذ للبرمجيات (Malath Software) - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        const translations = {
+            ar: {
+                brandTitle: "ملاذ للبرمجيات",
+                brandSub: "حلول ذكية للأسرة والأعمال والهندسة",
+                heroTitle: "منظومة تطبيقات متكاملة تخدم حياتك وعملك",
+                heroSub: "تصفح وحمّل أحدث إصدارات تطبيقاتنا المصممة بعناية لتلبية احتياجات الأسرة، وإدارة الأنشطة التجارية والطبية، وتسهيل الحسابات والإشراف الهندسي.",
+                catFamilyTitle: "تطبيقات الأسرة والمجتمع",
+                catFamilyDesc: "تطبيقات عملية يومية للأمان الأسري والورد اليومي وتنظيم البيت (طمني عليك، رفيق القرآن، هناكل إيه النهارده؟).",
+                catBizTitle: "الحلول التجارية والطبية",
+                catBizDesc: "أنظمة نقاط بيع وإدارة مخزون وحسابات مصممة للمحلات والعيادات والصيدليات (عين التاجر، إدارة العيادات).",
+                catEngTitle: "الحلول الهندسية وإدارة المواقع",
+                catEngDesc: "أدوات هندسية متخصصة لحصر الكميات والمستخلصات والمتابعة الميدانية (مساعد مهندس كهرباء، مقايستك، متابعة المشرفين).",
+                btnExplore: "تصفح التطبيقات ←",
+                footerText: "© 2026 ملاذ للبرمجيات (Malath Software) - جميع الحقوق محفوظة",
+                langBtn: "English"
+            },
+            en: {
+                brandTitle: "Malath Software",
+                brandSub: "Smart Solutions for Family, Business & Engineering",
+                heroTitle: "Integrated App Ecosystem for Your Life & Work",
+                heroSub: "Browse and download our latest apps crafted for family safety, commercial & medical management, and engineering supervision.",
+                catFamilyTitle: "Family & Community Apps",
+                catFamilyDesc: "Practical daily apps for family safety, daily Quran reading, and home organization (Tammeny Aleek, Rafiq Al-Quran, Hanakol Eh).",
+                catBizTitle: "Commercial & Medical Solutions",
+                catBizDesc: "POS, inventory, and accounting systems tailored for retail stores, clinics, and pharmacies (Ain Al-Tajir, Clinic Management).",
+                catEngTitle: "Engineering & Site Management",
+                catEngDesc: "Specialized tools for quantity surveying, billing extracts, and field supervision (Electrical Engineer Assistant, Moqayastak, Site Inspector).",
+                btnExplore: "Explore Apps →",
+                footerText: "© 2026 Malath Software - All Rights Reserved",
+                langBtn: "العربية"
+            }
+        };
+        let currentLang = 'ar';
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+            });
+            document.getElementById('langToggle').textContent = translations[currentLang].langBtn;
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
